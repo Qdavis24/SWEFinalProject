@@ -3,19 +3,27 @@ package Equipment;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+
 import Database.DatabaseConnection;
 
 
 public class EquipmentModel {
     private Connection connection;
 
+    public static ArrayList<Equipment> allEquipment = new ArrayList<Equipment>();
+
     public EquipmentModel(){
-        try {
-            connection = DatabaseConnection.getConnection();
-            createTableIfNotExists();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        allEquipment.add(new Equipment("Scissors", 10));
+        allEquipment.add(new Equipment("Scissors", 10));
+        allEquipment.add(new Equipment("Scissors", 10));
+        allEquipment.add(new Equipment("Scissors", 10));
+//        try {
+//            connection = DatabaseConnection.getConnection();
+//            createTableIfNotExists();
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     private void createTableIfNotExists() {
@@ -32,5 +40,9 @@ public class EquipmentModel {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public static void addEquipment(Equipment e){
+        allEquipment.add(e);
     }
 }

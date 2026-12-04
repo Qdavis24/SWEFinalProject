@@ -1,4 +1,6 @@
-﻿import javax.swing.*;
+import EquipmentManagement.EquipmentManagementPanel;
+
+import javax.swing.*;
 
 public class AdminView {
     private JPanel navPanel;

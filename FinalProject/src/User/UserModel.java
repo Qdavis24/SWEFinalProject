@@ -1,4 +1,4 @@
-﻿package User;
+package User;
 
 public class UserModel {
 

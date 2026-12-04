@@ -1,2 +1,2 @@
-﻿public class AdminController {
+public class AdminController {
 }
