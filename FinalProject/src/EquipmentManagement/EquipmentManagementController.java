@@ -3,9 +3,9 @@ package EquipmentManagement;
 import Equipment.Equipment;
 import Equipment.EquipmentModel;
 
-import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 
 public class EquipmentManagementController {
 
@@ -15,27 +15,36 @@ public class EquipmentManagementController {
     private class AddEquipmentActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            equipmentManagementPanel.switchPanel(equipmentManagementPanel.addEquipmentPanel);
+            equipmentManagementView.switchPanel(equipmentManagementView.addEquipmentPanel);
         }
     }
 
     private class ViewEquipmentActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            equipmentManagementPanel.viewEquipmentPanel.provideEquipment(EquipmentModel.allEquipment);
-            equipmentManagementPanel.switchPanel(equipmentManagementPanel.viewEquipmentPanel);
+            equipmentManagementView.viewEquipmentPanel.provideEquipment(EquipmentModel.allEquipment);
+            equipmentManagementView.switchPanel(equipmentManagementView.viewEquipmentPanel);
         }
     }
 
     // add Equipment listeners
-    // these focus on defining what should happen when a event occurs inside of the add equipment panel
+    // these focus on defining what should happen when an event occurs inside of the add equipment panel
 
-    private class SubmitEquipmentActionListener implements ActionListener{
+    private class SubmitEquipmentActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            var newEquipment = equipmentManagementPanel.addEquipmentPanel.getEquipment();
-            EquipmentModel.addEquipment(newEquipment);
-            equipmentManagementPanel.viewEquipmentPanel.provideEquipment(EquipmentModel.allEquipment);
+            try {
+                var newEquipment = new Equipment(equipmentManagementView.addEquipmentPanel.getEquipmentName(), equipmentManagementView.addEquipmentPanel.getEquipmentCount());
+                EquipmentModel.addEquipment(newEquipment);
+                equipmentManagementView.viewEquipmentPanel.provideEquipment(EquipmentModel.allEquipment);
+                equipmentManagementView.addEquipmentPanel.setEquipmentCount(0);
+                equipmentManagementView.addEquipmentPanel.setEquipmentName("");
+                equipmentManagementView.showMsg("Added " + newEquipment.getName() + " succesfully!", true);
+            }catch (IllegalArgumentException ex){
+                equipmentManagementView.showMsg(ex.getMessage(), false);
+            }catch (RuntimeException rEx){
+                equipmentManagementView.showMsg(rEx.getMessage(), false);
+            }
         }
     }
 
@@ -45,14 +54,15 @@ public class EquipmentManagementController {
 
         }
     }
-    private EquipmentManagementPanel equipmentManagementPanel;
+
+    private EquipmentManagementView equipmentManagementView;
 
     private EquipmentModel equipmentModel = new EquipmentModel();
 
-    public EquipmentManagementController(EquipmentManagementPanel equipmentManagementPanel){
-        this.equipmentManagementPanel = equipmentManagementPanel;
-        equipmentManagementPanel.addAddEquipmentButtonActionListener(new AddEquipmentActionListener());
-        equipmentManagementPanel.addViewEquipmentButtonActionListener(new ViewEquipmentActionListener());
-        equipmentManagementPanel.addEquipmentPanel.addSubmitButtonActionListener(new SubmitEquipmentActionListener());
+    public EquipmentManagementController(EquipmentManagementView equipmentManagementView) {
+        this.equipmentManagementView = equipmentManagementView;
+        equipmentManagementView.addAddEquipmentButtonActionListener(new AddEquipmentActionListener());
+        equipmentManagementView.addViewEquipmentButtonActionListener(new ViewEquipmentActionListener());
+        equipmentManagementView.addEquipmentPanel.addSubmitButtonActionListener(new SubmitEquipmentActionListener());
     }
 }

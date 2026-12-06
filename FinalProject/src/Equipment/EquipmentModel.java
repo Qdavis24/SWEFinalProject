@@ -1,36 +1,30 @@
 package Equipment;
 
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 
 import Database.DatabaseConnection;
 
 
 public class EquipmentModel {
-    private Connection connection;
-
+    private static Connection connection;
     public static ArrayList<Equipment> allEquipment = new ArrayList<Equipment>();
 
     public EquipmentModel(){
-        allEquipment.add(new Equipment("Scissors", 10));
-        allEquipment.add(new Equipment("Scissors", 10));
-        allEquipment.add(new Equipment("Scissors", 10));
-        allEquipment.add(new Equipment("Scissors", 10));
-//        try {
-//            connection = DatabaseConnection.getConnection();
-//            createTableIfNotExists();
-//        } catch (SQLException e) {
-//            throw new RuntimeException(e);
-//        }
+        try {
+            connection = DatabaseConnection.getConnection();
+            createTableIfNotExists();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    private void createTableIfNotExists() {
+    private static void createTableIfNotExists() {
         String cmd = "CREATE TABLE IF NOT EXISTS Equipment (" +
-                "id INT PRIMARY KEY AUTO INCREMENT," +
-                "name VARCHAR(30) UNIQUE NOT NULL" +
-                "quantityAvailable INT NOT NULL,)";
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "name VARCHAR(30) UNIQUE NOT NULL," +
+                "quantityAvailable INT NOT NULL" +
+                ")";
         Statement statement;
         try {
             statement = connection.createStatement();
@@ -42,7 +36,58 @@ public class EquipmentModel {
 
     }
 
-    public static void addEquipment(Equipment e){
-        allEquipment.add(e);
+    public static void addEquipment(Equipment e){ // try with resources? ask mal about that for closing statements
+        String query = "INSERT INTO Equipment(name, quantityAvailable) VALUES (?, ?)";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, e.getName());
+            statement.setInt(2, e.getQuantityAvailable());
+            statement.executeUpdate();
+            allEquipment = getAllEquipment();
+        } catch (SQLException ex) {
+            throw new RuntimeException("Equipment Name must be unique");
+        }
+    }
+
+    public static void updateEquipment(Equipment e){
+        String query = "UPDATE Equipment(name, quantityAvailable) WHERE id=? LIMIT 1 VALUES (?, ?, ?)";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, e.getName());
+            statement.setInt(2, e.getQuantityAvailable());
+            statement.setInt(3, e.getId());
+            allEquipment = getAllEquipment();
+        } catch (SQLException ex){
+            throw new RuntimeException(ex);
+        }
+    }
+
+    public static void deleteEquipment(Equipment e){
+        String query = "DELETE Equipment WHERE id=? LIMIT 1 VALUES (?)";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, e.getId());
+            statement.executeUpdate();
+            allEquipment = getAllEquipment();
+        } catch (SQLException ex){
+            throw new RuntimeException(ex);
+        }
+    }
+
+    public static ArrayList<Equipment> getAllEquipment(){
+        ArrayList<Equipment> newEquipmentList = new ArrayList<>();
+        String query = "SELECT * FROM Equipment";
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            while(rs.next()){
+                Equipment newEquipment = new Equipment(rs.getInt(1), rs.getString(2), rs.getInt(3));
+                newEquipmentList.add(newEquipment);
+            }
+            allEquipment = newEquipmentList;
+        } catch (SQLException ex){
+            throw new RuntimeException(ex);
+        }
+        return allEquipment;
     }
 }

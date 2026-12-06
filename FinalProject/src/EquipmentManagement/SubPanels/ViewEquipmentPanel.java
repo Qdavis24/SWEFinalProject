@@ -1,4 +1,4 @@
-package EquipmentManagement;
+package EquipmentManagement.SubPanels;
 
 import Equipment.Equipment;
 

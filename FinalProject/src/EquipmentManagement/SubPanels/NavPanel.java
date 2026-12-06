@@ -1,4 +1,4 @@
-package EquipmentManagement;
+package EquipmentManagement.SubPanels;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -12,6 +12,7 @@ public class NavPanel extends JPanel {
         addEquipmentButton = new JButton("Add Equipment");
         viewEquipmentButton = new JButton("View Equipment");
         viewTransactionsButton = new JButton("View Transactions");
+        initUi();
     }
 
     public void initUi() {
@@ -20,6 +21,7 @@ public class NavPanel extends JPanel {
         add(viewTransactionsButton);
     }
 
+    // action listener assignments
     public void addAddEquipmentButtonActionListener(ActionListener l) {
         addEquipmentButton.addActionListener(l);
     }

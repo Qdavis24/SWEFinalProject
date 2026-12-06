@@ -1,4 +1,4 @@
-import EquipmentManagement.EquipmentManagementPanel;
+import EquipmentManagement.EquipmentManagementView;
 
 import javax.swing.*;
 
@@ -8,7 +8,7 @@ public class AdminView {
 
     public AdminView(){
         navPanel = new JPanel();
-        activePanel = new EquipmentManagementPanel();
+        activePanel = new EquipmentManagementView();
     }
 
 }

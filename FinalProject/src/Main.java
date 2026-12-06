@@ -1,16 +1,16 @@
 import EquipmentManagement.EquipmentManagementController;
-import EquipmentManagement.EquipmentManagementPanel;
+import EquipmentManagement.EquipmentManagementView;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class Main {
     public void main(){
-        var panel = new EquipmentManagementPanel();
-        panel.initUi();
-        var equipmentManagementController = new EquipmentManagementController(panel);
+        var view = new EquipmentManagementView();
+        view.initUi();
+        var equipmentManagementController = new EquipmentManagementController(view);
         var jFrame = new JFrame();
-        jFrame.add(panel, BorderLayout.CENTER);
+        jFrame.add(view, BorderLayout.CENTER);
         jFrame.setSize(600, 400);
         jFrame.setVisible(true);
     }
