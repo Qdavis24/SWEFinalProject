@@ -13,6 +13,7 @@ public class EquipmentModel {
     public EquipmentModel(){
         try {
             connection = DatabaseConnection.getConnection();
+            getAllEquipment();
             createTableIfNotExists();
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -63,7 +64,7 @@ public class EquipmentModel {
     }
 
     public static void deleteEquipment(Equipment e){
-        String query = "DELETE Equipment WHERE id=? LIMIT 1 VALUES (?)";
+        String query = "DELETE FROM Equipment WHERE id=?";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setInt(1, e.getId());

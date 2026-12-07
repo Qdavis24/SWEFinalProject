@@ -3,9 +3,9 @@ package EquipmentManagement;
 import Equipment.Equipment;
 import Equipment.EquipmentModel;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
 
 public class EquipmentManagementController {
 
@@ -24,6 +24,29 @@ public class EquipmentManagementController {
         public void actionPerformed(ActionEvent e) {
             equipmentManagementView.viewEquipmentPanel.provideEquipment(EquipmentModel.allEquipment);
             equipmentManagementView.switchPanel(equipmentManagementView.viewEquipmentPanel);
+        }
+    }
+
+    // view equipment listeners
+    // these focus on functionality that should be performed in view equipment component
+    private class DeleteButtonActionListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JButton button = (JButton) e.getSource();
+            EquipmentRowPanel equipmentRow = (EquipmentRowPanel) button.getParent();
+            Equipment equipment = equipmentRow.getEquipment();
+            equipmentModel.deleteEquipment(equipment);
+            equipmentManagementView.viewEquipmentPanel.provideEquipment(EquipmentModel.getAllEquipment());
+        }
+    }
+
+    private class EditButtonActionListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JButton button = (JButton) e.getSource();
+            EquipmentRowPanel equipmentRow = (EquipmentRowPanel) button.getParent();
+            Equipment equipment = equipmentRow.getEquipment();
+            //equipmentModel.deleteEquipment(equipment);
         }
     }
 
@@ -61,8 +84,10 @@ public class EquipmentManagementController {
 
     public EquipmentManagementController(EquipmentManagementView equipmentManagementView) {
         this.equipmentManagementView = equipmentManagementView;
+
         equipmentManagementView.addAddEquipmentButtonActionListener(new AddEquipmentActionListener());
         equipmentManagementView.addViewEquipmentButtonActionListener(new ViewEquipmentActionListener());
         equipmentManagementView.addEquipmentPanel.addSubmitButtonActionListener(new SubmitEquipmentActionListener());
+        equipmentManagementView.viewEquipmentPanel.addDeleteButtonActionListener(new DeleteButtonActionListener());
     }
 }
