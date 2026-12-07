@@ -1,17 +1,17 @@
-import EquipmentManagement.EquipmentManagementController;
-import EquipmentManagement.EquipmentManagementView;
+import Admin.AdminViewController;
+import Admin.AdminView;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class Main {
     public void main(){
-        var view = new EquipmentManagementView();
+        var view = new AdminView();
         view.initUi();
-        var equipmentManagementController = new EquipmentManagementController(view);
+        var equipmentManagementController = new AdminViewController(view);
         var jFrame = new JFrame();
         jFrame.add(view, BorderLayout.CENTER);
-        jFrame.setSize(600, 400);
+        jFrame.setSize(600, 500);
         jFrame.setVisible(true);
     }
 }

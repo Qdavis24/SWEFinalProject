@@ -1,4 +1,4 @@
-package EquipmentManagement;
+package Admin.Screens.EquipmentScreenComponents;
 
 import Equipment.Equipment;
 
@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class EquipmentRowPanel extends JPanel {
+public class EquipmentListItem extends JPanel {
     private JLabel equipmentNameTextField;
 
     private JLabel equipmentCountTextField;
@@ -21,7 +21,7 @@ public class EquipmentRowPanel extends JPanel {
         return e;
     }
 
-    public EquipmentRowPanel(Equipment e) {
+    public EquipmentListItem(Equipment e) {
         this.e = e;
         equipmentNameTextField = new JLabel();
         equipmentCountTextField = new JLabel();
@@ -32,14 +32,19 @@ public class EquipmentRowPanel extends JPanel {
     }
 
     public void initUi() {
-        equipmentNameTextField.setPreferredSize(new Dimension(100, 20));
+        setMaximumSize(new Dimension(400, 50));
+
+        equipmentNameTextField.setPreferredSize(new Dimension(100, 50));
+        equipmentCountTextField.setPreferredSize(new Dimension(100, 50));
+
         equipmentNameTextField.setText(e.getName());
-        equipmentCountTextField.setPreferredSize(new Dimension(100, 20));
         equipmentCountTextField.setText(Integer.toString(e.getQuantityAvailable()));
+
         add(equipmentNameTextField);
         add(equipmentCountTextField);
         add(editButton);
         add(deleteButton);
+
     }
 
     public void addEditButtonActionListener(ActionListener l) {

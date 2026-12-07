@@ -1,46 +1,46 @@
-package EquipmentManagement;
+package Admin;
 
-import EquipmentManagement.SubPanels.AddEquipmentPanel;
-import EquipmentManagement.SubPanels.NavPanel;
-import EquipmentManagement.SubPanels.ViewEquipmentPanel;
+import Admin.Screens.EquipmentScreen;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class EquipmentManagementView extends JPanel {
+public class AdminView extends JPanel {
+
+    public static final int WIDTH = 500;
+    public static final int HEIGHT = 700;
     private final int errorMsgDuration = 3000;
-    private NavPanel navPanel;
+    private Nav nav;
     private JPanel placeholderPanel;
 
     private JLabel errorMsgLabel;
 
     private Timer errorMsgTimer;
 
-    public AddEquipmentPanel addEquipmentPanel;
     //public ViewTransactionsPanel viewTransactionsPanel;
-    public ViewEquipmentPanel viewEquipmentPanel;
+    public EquipmentScreen equipmentScreen;
 
-    public EquipmentManagementView(){
-        navPanel = new NavPanel();
+    public AdminView(){
+        nav = new Nav();
         placeholderPanel = new JPanel();
         errorMsgLabel = new JLabel();
 
         errorMsgTimer = new Timer(errorMsgDuration, e -> errorMsgLabel.setText(""));
         errorMsgTimer.setRepeats(false);
 
-        addEquipmentPanel = new AddEquipmentPanel();
-        viewEquipmentPanel = new ViewEquipmentPanel();
+        equipmentScreen = new EquipmentScreen();
     }
 
     public void initUi(){
         setLayout(new BorderLayout());
-        add(navPanel, BorderLayout.NORTH);
+        placeholderPanel.setLayout(new BorderLayout());
+        add(nav, BorderLayout.NORTH);
         add(placeholderPanel, BorderLayout.CENTER);
         errorMsgLabel.setHorizontalAlignment(SwingConstants.CENTER);
         add(errorMsgLabel, BorderLayout.SOUTH);
 
-        navPanel.initUi();
+        nav.initUi();
     }
 
     public void showMsg(String e, boolean success){
@@ -57,20 +57,16 @@ public class EquipmentManagementView extends JPanel {
         placeholderPanel.repaint();
     }
 
-    // nav panel action listener propagation
-    public void addAddEquipmentButtonActionListener(ActionListener l){
-        navPanel.addAddEquipmentButtonActionListener(l);
-    }
     public void addViewEquipmentButtonActionListener(ActionListener l){
-        navPanel.addViewEquipmentButtonActionListener(l);
+        nav.addViewEquipmentButtonActionListener(l);
     }
     public void addViewTransactionsButtonActionListener(ActionListener l){
-        navPanel.addViewTransactionsButtonActionListener(l);
+        nav.addViewTransactionsButtonActionListener(l);
     }
 
     // add equipment panel action listener propagations
     public void addSubmitButtonActionListener(ActionListener l){
-        addEquipmentPanel.addSubmitButtonActionListener(l);
+        equipmentScreen.addSubmitButtonActionListener(l);
     }
 
 

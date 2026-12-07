@@ -51,12 +51,13 @@ public class EquipmentModel {
     }
 
     public static void updateEquipment(Equipment e){
-        String query = "UPDATE Equipment(name, quantityAvailable) WHERE id=? LIMIT 1 VALUES (?, ?, ?)";
+        String query = "UPDATE Equipment SET name = ?, quantityAvailable=? WHERE id=?";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, e.getName());
             statement.setInt(2, e.getQuantityAvailable());
             statement.setInt(3, e.getId());
+            statement.executeUpdate();
             allEquipment = getAllEquipment();
         } catch (SQLException ex){
             throw new RuntimeException(ex);
