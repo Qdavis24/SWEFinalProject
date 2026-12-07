@@ -1,6 +1,7 @@
 package Admin;
 
 import Admin.Screens.EquipmentScreen;
+import Admin.Screens.TransactionScreen;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,6 +22,8 @@ public class AdminView extends JPanel {
     //public ViewTransactionsPanel viewTransactionsPanel;
     public EquipmentScreen equipmentScreen;
 
+    public TransactionScreen transactionScreen;
+
     public AdminView(){
         nav = new Nav();
         placeholderPanel = new JPanel();
@@ -30,6 +33,7 @@ public class AdminView extends JPanel {
         errorMsgTimer.setRepeats(false);
 
         equipmentScreen = new EquipmentScreen();
+        transactionScreen = new TransactionScreen();
     }
 
     public void initUi(){

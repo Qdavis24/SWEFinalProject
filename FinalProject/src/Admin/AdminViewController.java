@@ -4,6 +4,8 @@ import Admin.Screens.EquipmentScreenComponents.EquipmentListItem;
 import Equipment.Equipment;
 import Equipment.EquipmentModel;
 import Admin.Screens.EquipmentScreenComponents.EquipmentForm;
+import Transaction.TransactionModel;
+import User.UserModel;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -24,7 +26,8 @@ public class AdminViewController {
     private class ViewTransactionsActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-
+            adminView.transactionScreen.provideTransactionCollection(TransactionModel.getAllTransactions());
+            adminView.switchPanel(adminView.transactionScreen);
         }
     }
 
@@ -81,11 +84,14 @@ public class AdminViewController {
 
     private AdminView adminView;
     private EquipmentModel equipmentModel = new EquipmentModel();
+    private UserModel userModel = new UserModel();
+    private TransactionModel transactionModel = new TransactionModel();
 
     public AdminViewController(AdminView adminView) {
         this.adminView = adminView;
 
         adminView.addViewEquipmentButtonActionListener(new ViewEquipmentActionListener());
+        adminView.addViewTransactionsButtonActionListener(new ViewTransactionsActionListener());
 
         adminView.equipmentScreen.addSubmitButtonActionListener(new SubmitButtonActionListener());
         adminView.equipmentScreen.addDeleteButtonActionListener(new DeleteButtonActionListener());
