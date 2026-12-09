@@ -1,7 +1,7 @@
-package Admin;
+package Admin_Dashboard;
 
-import Admin.Screens.EquipmentScreen;
-import Admin.Screens.TransactionScreen;
+import Admin_Dashboard.Screens.EquipmentScreen;
+import Admin_Dashboard.Screens.TransactionScreen;
 
 import javax.swing.*;
 import java.awt.*;

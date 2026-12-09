@@ -1,5 +1,5 @@
-import Admin.AdminViewController;
-import Admin.AdminView;
+import Admin_Dashboard.AdminViewController;
+import Admin_Dashboard.AdminView;
 
 import javax.swing.*;
 import java.awt.*;

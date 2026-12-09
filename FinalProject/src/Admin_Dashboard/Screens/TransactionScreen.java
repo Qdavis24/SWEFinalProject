@@ -1,13 +1,10 @@
-package Admin.Screens;
+package Admin_Dashboard.Screens;
 
-import Admin.Screens.EquipmentScreenComponents.EquipmentListItem;
-import Admin.Screens.TransactionScreenComponents.TransactionListItem;
-import Equipment.Equipment;
+import Admin_Dashboard.Screens.TransactionScreenComponents.TransactionListItem;
 import Transaction.Transaction;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class TransactionScreen extends JPanel {

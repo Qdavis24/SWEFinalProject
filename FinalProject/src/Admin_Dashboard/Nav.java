@@ -1,4 +1,4 @@
-package Admin;
+package Admin_Dashboard;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;

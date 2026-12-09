@@ -1,11 +1,9 @@
-package Admin.Screens.TransactionScreenComponents;
+package Admin_Dashboard.Screens.TransactionScreenComponents;
 
-import Equipment.Equipment;
 import Transaction.Transaction;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 
 public class TransactionListItem extends JPanel{
