@@ -24,6 +24,7 @@ public class CustomerViewController {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            customerView.checkoutEquipmentScreen.provideEquipmentCollection(EquipmentModel.getAllAvailableEquipment());
             customerView.switchPanel(customerView.checkoutEquipmentScreen);
         }
     }
@@ -31,7 +32,16 @@ public class CustomerViewController {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
             customerView.switchPanel(customerView.returnEquipmentScreen);
+        }
+    }
+
+    private class ViewTransactionsScreenButtonActionListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            customerView.viewTransactionsScreen.provideTransactionCollection(TransactionModel.getTransactionsByCustomer(signedInCustomer));
+            customerView.switchPanel(customerView.viewTransactionsScreen);
         }
     }
 
@@ -50,7 +60,6 @@ public class CustomerViewController {
                 Transaction newTransaction = new Transaction(signedInCustomer, equipment, customerView.checkoutEquipmentScreen.getReturnDate());
                 TransactionModel.addTransaction(newTransaction);
 
-                customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
                 customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
             } catch (IllegalArgumentException ex){
                 System.out.println("Equipment is already at zero");
@@ -74,7 +83,6 @@ public class CustomerViewController {
                 equipment.setQuantityAvailable(equipment.getQuantityAvailable() + 1);
                 EquipmentModel.updateEquipment(equipment);
 
-                customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllEquipment());
                 customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
             } catch (IllegalArgumentException ex){
                 System.out.println("Equipment is already at zero");
@@ -92,8 +100,11 @@ public class CustomerViewController {
     public CustomerViewController(Customer signedInCustomer, CustomerView customerView){
         this.customerView = customerView;
         this.signedInCustomer = signedInCustomer;
+
         this.customerView.addCheckoutScreenButtonActionListener(new CheckoutScreenButtonActionListener());
         this.customerView.addReturnScreenButtonActionListener(new ReturnScreenButtonActionListener());
+        this.customerView.addViewTransactionsScreenButtonActionListener(new ViewTransactionsScreenButtonActionListener());
+
         this.customerView.addCheckoutButtonActionListener(new CheckoutButtonActionListener());
         this.customerView.addReturnButtonActionListener(new ReturnButtonActionListener());
 

@@ -146,7 +146,7 @@ public class TransactionModel {
         return transactions;
     }
 
-    public static ArrayList<Transaction> getAllTransactionsByCustomer(Customer customer) {
+    public static ArrayList<Transaction> getTransactionsByCustomer(Customer customer) {
         ArrayList<Transaction> transactions = new ArrayList<>();
         String query =
                 "SELECT t.id AS transactionId, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +

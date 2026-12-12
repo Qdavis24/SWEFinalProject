@@ -2,6 +2,7 @@ package Customer_Dashboard;
 
 import Customer_Dashboard.CheckoutEquipmentScreen.CheckoutEquipmentScreen;
 import Customer_Dashboard.ReturnEquipmentScreen.ReturnEquipmentScreen;
+import Customer_Dashboard.TransactionHistoryScreen.ViewTransactionsScreen;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,11 +16,14 @@ public class CustomerView extends JPanel{
 
     public ReturnEquipmentScreen returnEquipmentScreen;
 
+    public ViewTransactionsScreen viewTransactionsScreen;
+
     public CustomerView(){
         nav = new NavBar();
         placeholderPanel = new JPanel(new BorderLayout());
         checkoutEquipmentScreen = new CheckoutEquipmentScreen();
         returnEquipmentScreen = new ReturnEquipmentScreen();
+        viewTransactionsScreen = new ViewTransactionsScreen();
 
         initUi();
     }
@@ -44,6 +48,10 @@ public class CustomerView extends JPanel{
 
     public void addReturnScreenButtonActionListener(ActionListener l){
         nav.addReturnScreenButtonActionListener(l);
+    }
+
+    public void addViewTransactionsScreenButtonActionListener(ActionListener l){
+        nav.addViewTransactionsScreenButtonActionListener(l);
     }
 
     public void addCheckoutButtonActionListener(ActionListener l){
