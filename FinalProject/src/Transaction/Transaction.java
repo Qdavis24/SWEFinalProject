@@ -1,16 +1,14 @@
 package Transaction;
 
+import Customer.Customer;
 import Equipment.Equipment;
-import User.User;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
-import java.util.Date;
 
 public class Transaction {
     private int id;
-    private User borrower;
+    private Customer customer;
     private Equipment equipment;
 
     // https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html
@@ -22,15 +20,15 @@ public class Transaction {
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.BASIC_ISO_DATE;
 
     // new checkout: dated today, not returned yet
-    public Transaction(User borrower, Equipment equipment, LocalDate expectedReturnDate) {
-        this(0, borrower, equipment, LocalDate.now(), expectedReturnDate, null);
+    public Transaction(Customer customer, Equipment equipment, LocalDate expectedReturnDate) {
+        this(0, customer, equipment, LocalDate.now(), expectedReturnDate, null);
     }
 
     // loaded from the database: returnDate may be null
-    public Transaction(int id, User borrower, Equipment equipment,
+    public Transaction(int id, Customer customer, Equipment equipment,
                        LocalDate checkoutDate, LocalDate expectedReturnDate, LocalDate returnDate) {
         this.id = id;
-        this.borrower = borrower;
+        this.customer = customer;
         this.equipment = equipment;
         this.checkoutDate = checkoutDate;
         this.expectedReturnDate = expectedReturnDate;
@@ -41,8 +39,8 @@ public class Transaction {
         return id;
     }
 
-    public User getBorrower() {
-        return borrower;
+    public Customer getCustomer() {
+        return customer;
     }
 
     public Equipment getEquipment() {
@@ -59,6 +57,12 @@ public class Transaction {
 
     public LocalDate getReturnDate() {
         return returnDate;
+    }
+
+    // setters
+
+    public void setReturnDate(LocalDate returnDate) {
+        this.returnDate = returnDate;
     }
 
 }

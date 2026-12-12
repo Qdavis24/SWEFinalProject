@@ -1,5 +1,6 @@
 package Transaction;
 
+import Customer.Customer;
 import Database.DatabaseConnection;
 import Equipment.Equipment;
 import User.User;
@@ -10,7 +11,6 @@ import java.util.ArrayList;
 
 public class TransactionModel {
     private static Connection connection;
-
     public static ArrayList<Transaction> allTransactions = new ArrayList<>();
 
     public TransactionModel() {
@@ -25,12 +25,12 @@ public class TransactionModel {
     private static void createTableIfNotExists() {
         String cmd = "CREATE TABLE IF NOT EXISTS Transactions (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "userId INTEGER NOT NULL, " +
+                "customerId INTEGER NOT NULL, " +
                 "equipmentId INTEGER NOT NULL, " +
                 "checkoutDate TEXT NOT NULL, " +
                 "expectedReturnDate TEXT NOT NULL, " +
                 "returnDate TEXT, " +
-                "FOREIGN KEY (userId) REFERENCES User(id), " +
+                "FOREIGN KEY (customerId) REFERENCES Customer(id), " +
                 "FOREIGN KEY (equipmentId) REFERENCES Equipment(id))";
         Statement statement;
         try {
@@ -43,11 +43,11 @@ public class TransactionModel {
     }
 
     public static void addTransaction(Transaction t) {
-        String query = "INSERT INTO Transactions(userId, equipmentId, checkoutDate, expectedReturnDate) " +
+        String query = "INSERT INTO Transactions(customerId, equipmentId, checkoutDate, expectedReturnDate) " +
                 "VALUES (?, ?, ?, ?)";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
-            statement.setInt(1, t.getBorrower().getId());
+            statement.setInt(1, t.getCustomer().getUser().getId());
             statement.setInt(2, t.getEquipment().getId());
             statement.setString(3, t.getCheckoutDate().toString());
             statement.setString(4, t.getExpectedReturnDate().toString());
@@ -63,7 +63,7 @@ public class TransactionModel {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, t.getReturnDate().toString());
             statement.setInt(2, t.getId());
-            int rowsUpdated = statement.executeUpdate();
+            statement.executeUpdate();
         } catch (SQLException ex) {
             throw new RuntimeException("Failed to mark transaction " + t.getId() + " as returned.", ex);
         }
@@ -73,35 +73,37 @@ public class TransactionModel {
 
     public static ArrayList<Transaction> getAllTransactions() {
         ArrayList<Transaction> newTransactions = new ArrayList<>();
-        String query = "SELECT t.id, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +
-                "u.id AS userId, u.name AS userName, u.role AS userRole, " +
-                "e.id AS equipmentId, e.name AS equipmentName, e.quantityAvailable " +
-                "FROM Transactions t " +
-                "JOIN User u ON t.userId = u.id " +
-                "JOIN Equipment e ON t.equipmentId = e.id " +
-                "ORDER BY t.checkoutDate DESC";
+        String query =
+                "SELECT t.id AS transactionId, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +
+                        "e.id AS equipmentId, e.name AS equipmentName, e.quantityAvailable AS equipmentCount, " +
+                        "c.userId AS customerId, " +
+                        "u.id AS userId, u.username, u.role " +
+                        "FROM Transactions t " +
+                        "JOIN Equipment e ON t.equipmentId = e.id " +
+                        "JOIN Customer c ON t.customerId = c.userId " +
+                        "JOIN User u ON c.userId = u.id " +
+                        "ORDER BY t.checkoutDate DESC";
         try {
             Statement statement = connection.createStatement();
             ResultSet rs = statement.executeQuery(query);
             while (rs.next()) {
-                User borrower = new User(rs.getInt("userId"), rs.getString("userName"), User.Role.valueOf(rs.getString("userRole")));
-                Equipment equipment = new Equipment(
-                        rs.getInt("equipmentId"),
-                        rs.getString("equipmentName"),
-                        rs.getInt("quantityAvailable"));
+                var equipment = new Equipment(rs.getInt("equipmentId"), rs.getString("equipmentName"), rs.getInt("equipmentCount"));
+
+                var user = new User(rs.getInt("userId"), rs.getString("username"), null, User.Role.valueOf(rs.getString("role")));
+                var customer = new Customer(rs.getInt("customerId"), user);
 
                 String returnText = rs.getString("returnDate");
                 LocalDate returnDate = (returnText == null) ? null : LocalDate.parse(returnText);
 
-                Transaction t = new Transaction(
-                        rs.getInt("id"),
-                        borrower,
+                var transaction = new Transaction(
+                        rs.getInt("transactionId"),
+                        customer,
                         equipment,
                         LocalDate.parse(rs.getString("checkoutDate")),
                         LocalDate.parse(rs.getString("expectedReturnDate")),
                         returnDate);
 
-                newTransactions.add(t);
+                newTransactions.add(transaction);
             }
             allTransactions = newTransactions;
         } catch (SQLException ex) {
@@ -110,4 +112,37 @@ public class TransactionModel {
         return allTransactions;
     }
 
+    public static ArrayList<Transaction> getTransactionsByCustomer(Customer customer) {
+        ArrayList<Transaction> transactions = new ArrayList<>();
+        String query =
+                "SELECT t.id AS transactionId, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +
+                        "e.id AS equipmentId, e.name AS equipmentName, e.quantityAvailable AS equipmentCount " +
+                        "FROM Transactions t " +
+                        "JOIN Equipment e ON t.equipmentId = e.id " +
+                        "WHERE t.customerId = ? ";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, customer.getId());
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                var equipment = new Equipment(rs.getInt("equipmentId"), rs.getString("equipmentName"), rs.getInt("equipmentCount"));
+
+                String returnText = rs.getString("returnDate");
+                LocalDate returnDate = (returnText == null) ? null : LocalDate.parse(returnText);
+
+                var transaction = new Transaction(
+                        rs.getInt("transactionId"),
+                        customer,
+                        equipment,
+                        LocalDate.parse(rs.getString("checkoutDate")),
+                        LocalDate.parse(rs.getString("expectedReturnDate")),
+                        returnDate);
+
+                transactions.add(transaction);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Failed to load transactions for customer " + customer.getId() + ".", ex);
+        }
+        return transactions;
+    }
 }

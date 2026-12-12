@@ -13,10 +13,13 @@ public class User {
     public User(String username, String password, Role role){
         this.role = role;
         this.username = username;
+        this.password = password;
     }
 
     public User(int id, String username, String password, Role role){
+        this.id = id;
         this.role = role;
+        this.password = password;
         this.username = username;
     }
 

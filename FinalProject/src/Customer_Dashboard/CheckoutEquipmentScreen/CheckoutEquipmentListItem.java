@@ -12,7 +12,6 @@ public class CheckoutEquipmentListItem extends JPanel {
     private JButton checkoutButton;
 
     public CheckoutEquipmentListItem(Equipment e){
-        System.out.println(e);
         this.e = e;
         nameLabel = new JLabel("Name: " + e.getName());
         quantityLabel = new JLabel("Count: " + Integer.toString(e.getQuantityAvailable()));

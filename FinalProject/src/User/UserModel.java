@@ -23,8 +23,9 @@ public class UserModel {
         String cmd = "CREATE TABLE IF NOT EXISTS User (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "username TEXT NOT NULL, " +
-                "password TEXT NOT NULL" +
-                "role TEXT NOT NULL)";
+                "password TEXT NOT NULL," +
+                "role TEXT NOT NULL" +
+                ")";
         try {
             Statement statement = connection.createStatement();
             statement.execute(cmd);
@@ -34,7 +35,7 @@ public class UserModel {
     }
 
     public static void addUser(User u) {
-        String query = "INSERT INTO User(username, password, role) VALUES (?, ?)";
+        String query = "INSERT INTO User(username, password, role) VALUES (?, ?, ?)";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, u.getUsername());
@@ -48,7 +49,7 @@ public class UserModel {
 
     public static ArrayList<User> getAllUsers() {
         ArrayList<User> newUsers = new ArrayList<>();
-        String query = "SELECT id, username, password, role FROM User ORDER BY name";
+        String query = "SELECT id, username, password, role FROM User";
         try {
             Statement statement = connection.createStatement();
             ResultSet rs = statement.executeQuery(query);
