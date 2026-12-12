@@ -53,11 +53,14 @@ public class CheckoutEquipmentScreen extends JPanel {
     }
 
     public void provideEquipmentCollection(ArrayList<Equipment> equipment){
+        equipmentList.removeAll();
         for (Equipment e : equipment){
             CheckoutEquipmentListItem newCheckoutEquipmentListItem = new CheckoutEquipmentListItem(e);
             newCheckoutEquipmentListItem.setCheckoutButtonActionListener(checkoutButtonActionListener);
             equipmentList.add(newCheckoutEquipmentListItem);
         }
+        equipmentList.revalidate();
+        equipmentList.repaint();
     }
 
     public void addCheckoutButtonActionListener(ActionListener l){
