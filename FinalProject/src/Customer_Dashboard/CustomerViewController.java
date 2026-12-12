@@ -60,9 +60,11 @@ public class CustomerViewController {
 
     public CustomerViewController(CustomerView customerView){
         this.customerView = customerView;
-        this.customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
+
         this.customerView.addCheckoutScreenButtonActionListener(new CheckoutScreenButtonActionListener());
         this.customerView.addCheckoutButtonActionListener(new CheckoutButtonActionListener());
+
+        this.customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
     }
 
 }
