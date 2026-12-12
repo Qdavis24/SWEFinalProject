@@ -5,6 +5,28 @@ public class User {
         ADMIN,
         REGULAR
     }
+    private int id;
+    private String username;
+    private String password;
+    private Role role;
+
+    public User(String username, String password, Role role){
+        this.role = role;
+        this.username = username;
+    }
+
+    public User(int id, String username, String password, Role role){
+        this.role = role;
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getUsername() {
+        return username;
+    }
 
     public Role getRole() {
         return role;
@@ -12,25 +34,6 @@ public class User {
 
     public int getId() {
         return id;
-    }
-
-    private int id;
-
-    public String getName() {
-        return name;
-    }
-
-    private String name;
-    private Role role;
-
-    public User(String name, Role role){
-        this.role = role;
-        this.name = name;
-    }
-
-    public User(int id, String name, Role role){
-        this.role = role;
-        this.name = name;
     }
 
 }
