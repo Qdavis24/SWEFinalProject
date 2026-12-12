@@ -15,8 +15,8 @@ public class EquipmentModel {
     public EquipmentModel(){
         try {
             connection = DatabaseConnection.getConnection();
-            getAllEquipment();
             createTableIfNotExists();
+            getAllEquipment();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
