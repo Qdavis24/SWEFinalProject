@@ -46,9 +46,12 @@ public class CustomerViewController {
             try{
                 equipment.setQuantityAvailable(equipment.getQuantityAvailable()-1);
                 equipmentModel.updateEquipment(equipment);
-                customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
+
                 Transaction newTransaction = new Transaction(signedInCustomer, equipment, customerView.checkoutEquipmentScreen.getReturnDate());
                 TransactionModel.addTransaction(newTransaction);
+
+                customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
+                customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
             } catch (IllegalArgumentException ex){
                 System.out.println("Equipment is already at zero");
             }
@@ -72,7 +75,7 @@ public class CustomerViewController {
                 EquipmentModel.updateEquipment(equipment);
 
                 customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllEquipment());
-                customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getTransactionsByCustomer(signedInCustomer));
+                customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
             } catch (IllegalArgumentException ex){
                 System.out.println("Equipment is already at zero");
             }
@@ -90,9 +93,12 @@ public class CustomerViewController {
         this.customerView = customerView;
         this.signedInCustomer = signedInCustomer;
         this.customerView.addCheckoutScreenButtonActionListener(new CheckoutScreenButtonActionListener());
+        this.customerView.addReturnScreenButtonActionListener(new ReturnScreenButtonActionListener());
         this.customerView.addCheckoutButtonActionListener(new CheckoutButtonActionListener());
+        this.customerView.addReturnButtonActionListener(new ReturnButtonActionListener());
 
         this.customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
+        this.customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
     }
 
 }

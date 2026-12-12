@@ -42,8 +42,16 @@ public class CustomerView extends JPanel{
         nav.addCheckoutScreenButtonActionListener(l);
     }
 
+    public void addReturnScreenButtonActionListener(ActionListener l){
+        nav.addReturnScreenButtonActionListener(l);
+    }
+
     public void addCheckoutButtonActionListener(ActionListener l){
         checkoutEquipmentScreen.addCheckoutButtonActionListener(l);
+    }
+
+    public void addReturnButtonActionListener(ActionListener l){
+        returnEquipmentScreen.addReturnButtonActionListener(l);
     }
 
 }

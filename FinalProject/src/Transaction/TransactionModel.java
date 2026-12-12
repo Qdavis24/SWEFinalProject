@@ -112,14 +112,48 @@ public class TransactionModel {
         return allTransactions;
     }
 
-    public static ArrayList<Transaction> getTransactionsByCustomer(Customer customer) {
+    public static ArrayList<Transaction> getUnresolvedTransactionsByCustomer(Customer customer) {
         ArrayList<Transaction> transactions = new ArrayList<>();
         String query =
                 "SELECT t.id AS transactionId, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +
                         "e.id AS equipmentId, e.name AS equipmentName, e.quantityAvailable AS equipmentCount " +
                         "FROM Transactions t " +
                         "JOIN Equipment e ON t.equipmentId = e.id " +
-                        "WHERE t.customerId = ? ";
+                        "WHERE t.customerId = ? AND t.returnDate IS NULL ";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, customer.getId());
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                var equipment = new Equipment(rs.getInt("equipmentId"), rs.getString("equipmentName"), rs.getInt("equipmentCount"));
+
+                String returnText = rs.getString("returnDate");
+                LocalDate returnDate = (returnText == null) ? null : LocalDate.parse(returnText);
+
+                var transaction = new Transaction(
+                        rs.getInt("transactionId"),
+                        customer,
+                        equipment,
+                        LocalDate.parse(rs.getString("checkoutDate")),
+                        LocalDate.parse(rs.getString("expectedReturnDate")),
+                        returnDate);
+
+                transactions.add(transaction);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Failed to load transactions for customer " + customer.getId() + ".", ex);
+        }
+        return transactions;
+    }
+
+    public static ArrayList<Transaction> getAllTransactionsByCustomer(Customer customer) {
+        ArrayList<Transaction> transactions = new ArrayList<>();
+        String query =
+                "SELECT t.id AS transactionId, t.checkoutDate, t.expectedReturnDate, t.returnDate, " +
+                        "e.id AS equipmentId, e.name AS equipmentName, e.quantityAvailable AS equipmentCount " +
+                        "FROM Transactions t " +
+                        "JOIN Equipment e ON t.equipmentId = e.id " +
+                        "WHERE t.customerId = ?";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setInt(1, customer.getId());
