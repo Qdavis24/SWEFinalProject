@@ -108,6 +108,6 @@ public class EquipmentModel {
         } catch(SQLException ex){
             throw new RuntimeException(ex);
         }
-        return allEquipment;
+        return availableEquipment;
     }
 }
