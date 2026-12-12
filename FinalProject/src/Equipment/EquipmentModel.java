@@ -5,6 +5,8 @@ import java.util.ArrayList;
 
 import Database.DatabaseConnection;
 
+import javax.swing.plaf.nimbus.State;
+
 
 public class EquipmentModel {
     private static Connection connection;
@@ -88,6 +90,22 @@ public class EquipmentModel {
             }
             allEquipment = newEquipmentList;
         } catch (SQLException ex){
+            throw new RuntimeException(ex);
+        }
+        return allEquipment;
+    }
+
+    public static ArrayList<Equipment> getAllAvailableEquipment(){
+        ArrayList<Equipment> availableEquipment = new ArrayList<>();
+        String query = "SELECT * FROM Equipment WHERE quantityAvailable > 0";
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            while (rs.next()){
+                Equipment equipment = new Equipment(rs.getInt("id"), rs.getString("name"), rs.getInt("quantityAvailable"));
+                availableEquipment.add(equipment);
+            }
+        } catch(SQLException ex){
             throw new RuntimeException(ex);
         }
         return allEquipment;

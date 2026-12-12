@@ -1,4 +1,6 @@
 package Customer_Dashboard.ReturnEquipmentScreen;
 
-public class ReturnEquipmentScreen {
+import javax.swing.*;
+
+public class ReturnEquipmentScreen extends JPanel {
 }

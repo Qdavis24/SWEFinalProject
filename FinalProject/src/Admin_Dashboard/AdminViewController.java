@@ -89,6 +89,7 @@ public class AdminViewController {
 
     public AdminViewController(AdminView adminView) {
         this.adminView = adminView;
+        this.adminView.equipmentScreen.provideEquipmentCollection(EquipmentModel.allEquipment);
 
         adminView.addViewEquipmentButtonActionListener(new ViewEquipmentActionListener());
         adminView.addViewTransactionsButtonActionListener(new ViewTransactionsActionListener());
