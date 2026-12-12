@@ -34,3 +34,5 @@ bin/
 FinalProject/.idea
 
 *.db
+
+FinalProject.iml
