@@ -31,7 +31,7 @@ public class Transaction {
         this.customer = customer;
         this.equipment = equipment;
         this.checkoutDate = checkoutDate;
-        this.expectedReturnDate = expectedReturnDate;
+        setExpectedReturnDate(expectedReturnDate);
         this.returnDate = returnDate;
     }
 
@@ -63,6 +63,13 @@ public class Transaction {
 
     public void setReturnDate(LocalDate returnDate) {
         this.returnDate = returnDate;
+    }
+
+    public void setExpectedReturnDate(LocalDate expectedReturnDate){
+        if (LocalDate.now().isAfter(expectedReturnDate)){
+            throw new IllegalArgumentException("Expected Return Date cannot be in the past.");
+        }
+        this.expectedReturnDate = expectedReturnDate;
     }
 
 }

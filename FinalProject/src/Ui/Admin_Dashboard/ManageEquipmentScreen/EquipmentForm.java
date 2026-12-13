@@ -26,7 +26,7 @@ public class EquipmentForm extends JPanel {
         equipmentCountLabel = new JLabel("Quantity:");
         equipmentNameLabel = new JLabel("Name:");
         equipmentNameTextField = new JTextField(20);
-        equipmentCountSpinner = new JSpinner(new SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 1));
+        equipmentCountSpinner = new JSpinner(new SpinnerNumberModel(1, 1, Integer.MAX_VALUE, 1));
         submitButton = new JButton("Add");
         initUi();
     }
@@ -54,7 +54,7 @@ public class EquipmentForm extends JPanel {
     // modify ui methods
     public void clearForm() {
         equipmentNameTextField.setText("");
-        equipmentCountSpinner.setValue(0);
+        equipmentCountSpinner.setValue(1);
         mode = FormMode.CREATE;
         submitButton.setText("Submit");
     }

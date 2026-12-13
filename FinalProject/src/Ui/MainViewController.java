@@ -82,7 +82,7 @@ public class MainViewController {
     public MainViewController(MainView view) {
         this.view = view;
 
-        //Auth.createUser("admin", "admin", User.Role.ADMIN);
+        // Auth.createUser("admin", "admin", User.Role.ADMIN);
         view.addLoginButtonActionListener(new LoginButtonActionListener());
         view.addCreateAccountButtonActionListener(new CreateAccountButtonActionListener());
         view.addLogoutButtonActionListener(new LogoutButtonActionListener());

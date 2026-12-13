@@ -30,7 +30,27 @@
   - return (return equipment)
   - view transaction (see your own transaction history)
 
-### User Stories
+### User Stories (student referes to user of the app (student, or faculty))
+- As an administrator I want to add new equipment with a name and quantity so students and faculty can borrow it.
+- As an administrator I want to be able to update equipment as details change so I can provide customers with an accurate log
+- As an administrator I want to be able to delete equipment so I can keep our logs accurate
+- As an administartor I want to see all our equipment so I can easily check what we have in stock
+- As a student I want to see all the available equipment so I can see what I can check out quickly
+- As a student I want to be able to check out equipment so that I can get access to what I need
+- As a student I want to be able to return equipment so that I can give back the equipment I needed
+- As an administrator I want equipment checkouts to be recorded (transactions) with their borrower, checkout date, expected return date, and true return date so I can keep track of who is borrowing equipment and use date related details to help with scheduling staff.
+- As an administrator I want to see all the records of equipment rentals so I can easily get a look at demand
+- As a student I want to see my own personal rental history (transactions) so that I can see what I have used in the past
+- As an administrator I want to prevent checking out of unavailable equipment so that I don't have to deal with angry customers
+- As an admininstrator I want all equipment, accounts, and checkouts to persist permenently between app sessions so that I can keep records more effectively
+- As a student I want to create an account so I can start borrowing equipment without having to ask and administrator
+- As a student I want to login securely so that other customers cannot access my equipment rental data
+- As a student I want to logout securely so that other customers cannot access my equipment rental data
+- As an administrator I want to prevent non admins from accessing administrator functionality like creating, editing, and updating equipment.
+- As a student I want to be taken to the customer dashboard when I log in so that I only see the features meant for me
+- As an administrator I want all equipments, accounts, and checkouts to prevent invalid data from being entered
+- As a student I want clear error messages so I can understand what went wrong during attempted actions
+- As an administrator I want clear error messages so I can understand what went wrong during attempted actions
 
 
 ### Documentation used:

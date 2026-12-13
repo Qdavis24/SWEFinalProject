@@ -28,7 +28,7 @@ public class CheckoutEquipmentScreen extends JPanel {
         returnDateSpinnerContainer = new JPanel();
         equipmentScrollPane = new JScrollPane();
         equipmentList = new JPanel();
-        dateModel = new SpinnerDateModel(new Date(), null, null, Calendar.MONTH);
+        dateModel = new SpinnerDateModel(new Date(),null, null, Calendar.DAY_OF_MONTH);
         dateSpinner = new JSpinner(dateModel);
         editor = new JSpinner.DateEditor(dateSpinner, "MM/dd/yy");
         dateSpinner.setEditor(editor);
