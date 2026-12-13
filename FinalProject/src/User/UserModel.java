@@ -34,7 +34,7 @@ public class UserModel {
         }
     }
 
-    public static void addUser(User u) {
+    public static int addUser(User u) {
         String query = "INSERT INTO User(username, password, role) VALUES (?, ?, ?)";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
@@ -42,9 +42,12 @@ public class UserModel {
             statement.setString(2, u.getPassword());
             statement.setString(3, u.getRole().name());
             statement.executeUpdate();
+            ResultSet keys = statement.getGeneratedKeys();
+            if (keys.next()) return keys.getInt(1);
         } catch (SQLException ex) {
             throw new RuntimeException("Failed to add user " + u.getUsername() + ".", ex);
         }
+        return -1;
     }
 
     public static ArrayList<User> getAllUsers() {
@@ -66,5 +69,20 @@ public class UserModel {
             throw new RuntimeException("Failed to load users.", ex);
         }
         return allUsers;
+    }
+
+    public static User getUserByUsername(String username) {
+        String query = "SELECT * FROM USER WHERE username = ?";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, username);
+            ResultSet rs = statement.executeQuery();
+            if (!rs.next()) return null;
+            return new User(rs.getInt("id"), rs.getString("username"),
+                    rs.getString("password"), User.Role.valueOf(rs.getString("role")));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

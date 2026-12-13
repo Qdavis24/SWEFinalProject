@@ -1,4 +1,4 @@
-package Customer_Dashboard.ReturnEquipmentScreen;
+package Ui.Customer_Dashboard.ReturnEquipmentScreen;
 
 import Transaction.Transaction;
 

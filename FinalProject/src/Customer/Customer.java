@@ -19,6 +19,11 @@ public class Customer {
         this.user = user;
     }
 
+    public void setId(int id) {
+        if (id <= 0) throw new IllegalArgumentException("Primary Key is invalid");
+        this.id = id;
+    }
+
     public int getId() {
         return id;
     }

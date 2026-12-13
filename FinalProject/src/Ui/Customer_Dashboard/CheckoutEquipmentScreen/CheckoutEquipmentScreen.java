@@ -1,6 +1,5 @@
-package Customer_Dashboard.CheckoutEquipmentScreen;
+package Ui.Customer_Dashboard.CheckoutEquipmentScreen;
 
-import Admin_Dashboard.Screens.EquipmentScreenComponents.EquipmentListItem;
 import Equipment.Equipment;
 
 import javax.swing.*;

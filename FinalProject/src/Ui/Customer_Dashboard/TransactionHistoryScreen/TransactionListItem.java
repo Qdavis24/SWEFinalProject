@@ -1,4 +1,4 @@
-package Customer_Dashboard.TransactionHistoryScreen;
+package Ui.Customer_Dashboard.TransactionHistoryScreen;
 
 import Transaction.Transaction;
 

@@ -1,4 +1,4 @@
-package Admin_Dashboard.Screens.EquipmentScreenComponents;
+package Ui.Admin_Dashboard.Screens.EquipmentScreenComponents;
 
 import Equipment.Equipment;
 

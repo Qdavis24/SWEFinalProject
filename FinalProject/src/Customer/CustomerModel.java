@@ -39,16 +39,19 @@ public class CustomerModel {
         }
     }
 
-    public static void addCustomer(Customer c) {
+    public static int addCustomer(Customer c) {
         String query = "INSERT INTO Customer(userId) " +
                 "VALUES (?)";
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setInt(1, c.getUser().getId());
             statement.executeUpdate();
+            ResultSet keys = statement.getGeneratedKeys();
+            if (keys.next()) return keys.getInt(1);
         } catch (SQLException ex) {
             throw new RuntimeException("Failed to add customer.", ex);
         }
+        return -1;
     }
 
     public static ArrayList<Customer> getAllCustomers() {

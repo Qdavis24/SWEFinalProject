@@ -1,16 +1,13 @@
-package Admin_Dashboard;
+package Ui.Admin_Dashboard;
 
-import Admin_Dashboard.Screens.EquipmentScreen;
-import Admin_Dashboard.Screens.TransactionScreen;
+import Ui.Admin_Dashboard.Screens.EquipmentScreen;
+import Ui.Admin_Dashboard.Screens.TransactionScreen;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class AdminView extends JPanel {
-
-    public static final int WIDTH = 500;
-    public static final int HEIGHT = 700;
     private final int errorMsgDuration = 3000;
     private Nav nav;
     private JPanel placeholderPanel;
@@ -34,6 +31,8 @@ public class AdminView extends JPanel {
 
         equipmentScreen = new EquipmentScreen();
         transactionScreen = new TransactionScreen();
+
+        initUi();
     }
 
     public void initUi(){

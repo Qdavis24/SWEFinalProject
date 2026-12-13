@@ -1,10 +1,9 @@
-package Customer_Dashboard.TransactionHistoryScreen;
+package Ui.Customer_Dashboard.TransactionHistoryScreen;
 
 import Transaction.Transaction;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class ViewTransactionsScreen extends JPanel {

@@ -1,8 +1,8 @@
-package Customer_Dashboard;
+package Ui.Customer_Dashboard;
 
-import Customer_Dashboard.CheckoutEquipmentScreen.CheckoutEquipmentScreen;
-import Customer_Dashboard.ReturnEquipmentScreen.ReturnEquipmentScreen;
-import Customer_Dashboard.TransactionHistoryScreen.ViewTransactionsScreen;
+import Ui.Customer_Dashboard.CheckoutEquipmentScreen.CheckoutEquipmentScreen;
+import Ui.Customer_Dashboard.ReturnEquipmentScreen.ReturnEquipmentScreen;
+import Ui.Customer_Dashboard.TransactionHistoryScreen.ViewTransactionsScreen;
 
 import javax.swing.*;
 import java.awt.*;

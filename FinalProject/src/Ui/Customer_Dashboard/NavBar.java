@@ -1,4 +1,4 @@
-package Customer_Dashboard;
+package Ui.Customer_Dashboard;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;

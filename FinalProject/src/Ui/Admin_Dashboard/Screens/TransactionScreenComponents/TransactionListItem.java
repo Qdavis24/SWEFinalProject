@@ -1,4 +1,4 @@
-package Admin_Dashboard.Screens.TransactionScreenComponents;
+package Ui.Admin_Dashboard.Screens.TransactionScreenComponents;
 
 import Transaction.Transaction;
 
@@ -32,7 +32,7 @@ public class TransactionListItem extends JPanel{
         add(checkoutDateLabel);
         add(returnDateLabel);
         setMaximumSize(new Dimension(400, 50));
-        borrowerNameLabel.setText("fix later");
+        borrowerNameLabel.setText(t.getCustomer().getUser().getUsername());
         equipmentNameLabel.setText(t.getEquipment().getName());
         checkoutDateLabel.setText(t.getCheckoutDate().format(DateTimeFormatter.ISO_DATE));
         returnDateLabel.setText(t.getReturnDate() != null ? t.getReturnDate().format(DateTimeFormatter.ISO_DATE) : t.getExpectedReturnDate().format(DateTimeFormatter.ISO_DATE));

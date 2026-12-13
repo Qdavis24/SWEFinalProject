@@ -1,4 +1,4 @@
-package Customer_Dashboard.CheckoutEquipmentScreen;
+package Ui.Customer_Dashboard.CheckoutEquipmentScreen;
 
 import Equipment.Equipment;
 

@@ -1,6 +1,6 @@
-package Admin_Dashboard.Screens;
+package Ui.Admin_Dashboard.Screens;
 
-import Admin_Dashboard.Screens.TransactionScreenComponents.TransactionListItem;
+import Ui.Admin_Dashboard.Screens.TransactionScreenComponents.TransactionListItem;
 import Transaction.Transaction;
 
 import javax.swing.*;

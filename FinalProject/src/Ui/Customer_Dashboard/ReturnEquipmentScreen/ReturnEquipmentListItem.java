@@ -1,6 +1,5 @@
-package Customer_Dashboard.ReturnEquipmentScreen;
+package Ui.Customer_Dashboard.ReturnEquipmentScreen;
 
-import Equipment.Equipment;
 import Transaction.Transaction;
 
 import javax.swing.*;

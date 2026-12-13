@@ -1,20 +1,18 @@
-package Customer_Dashboard;
+package Ui.Customer_Dashboard;
 
 import Customer.Customer;
-import Customer_Dashboard.CheckoutEquipmentScreen.CheckoutEquipmentListItem;
-import Customer_Dashboard.ReturnEquipmentScreen.ReturnEquipmentListItem;
+import Ui.Customer_Dashboard.CheckoutEquipmentScreen.CheckoutEquipmentListItem;
+import Ui.Customer_Dashboard.ReturnEquipmentScreen.ReturnEquipmentListItem;
 import Equipment.Equipment;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.lang.annotation.Target;
 import java.time.LocalDate;
 
 import Equipment.EquipmentModel;
 import Transaction.Transaction;
 import Transaction.TransactionModel;
-import User.User;
 
 public class CustomerViewController {
 
