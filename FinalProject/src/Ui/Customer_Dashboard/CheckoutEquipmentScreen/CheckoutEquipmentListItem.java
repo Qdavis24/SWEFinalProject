@@ -14,18 +14,20 @@ public class CheckoutEquipmentListItem extends JPanel {
 
     public CheckoutEquipmentListItem(Equipment e){
         this.e = e;
-        nameLabel = new JLabel("Name: " + e.getName());
-        quantityLabel = new JLabel("Count: " + e.getQuantityAvailable());
+        nameLabel = new JLabel(e.getName());
+        quantityLabel = new JLabel(Integer.toString(e.getQuantityAvailable()));
         checkoutButton = new JButton("Checkout");
 
         initUi();
     }
 
     public void initUi(){
+        setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         nameLabel.setPreferredSize(new Dimension(100, 50));
-        quantityLabel.setPreferredSize(new Dimension(50, 50));
-
+        quantityLabel.setPreferredSize(new Dimension(100, 50));
+        add(new JLabel("Equipment Name: "));
         add(nameLabel);
+        add(new JLabel("Available Quantity: "));
         add(quantityLabel);
         add(checkoutButton);
     }

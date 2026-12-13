@@ -4,39 +4,46 @@ import Transaction.Transaction;
 
 import javax.swing.*;
 import java.awt.*;
-import java.time.format.DateTimeFormatter;
 
 public class TransactionListItem extends JPanel{
-    private JLabel borrowerNameLabel;
+    private Transaction t;
 
+    private JLabel borrowerNameLabel;
     private JLabel equipmentNameLabel;
 
-    private JLabel checkoutDateLabel;
+    private JLabel checkedOutDateLabel;
+    private JLabel expectedReturnDateLabel;
 
     private JLabel returnDateLabel;
 
-    private Transaction t;
-
-    public TransactionListItem(Transaction t) {
+    public TransactionListItem(Transaction t){
         this.t = t;
-        borrowerNameLabel = new JLabel();
-        equipmentNameLabel = new JLabel();
-        checkoutDateLabel = new JLabel();
-        returnDateLabel = new JLabel();
+        borrowerNameLabel = new JLabel(t.getCustomer().getUser().getUsername());
+        equipmentNameLabel = new JLabel(t.getEquipment().getName());
+        expectedReturnDateLabel = new JLabel(t.getExpectedReturnDate().toString());
+        checkedOutDateLabel = new JLabel(t.getCheckoutDate().toString());
+        returnDateLabel = new JLabel((t.getReturnDate() == null) ? null : t.getReturnDate().toString());
+
         initUi();
     }
 
-    public void initUi() {
+    public void initUi(){
+        setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+        add(new JLabel("Borrower Name: "));
+        borrowerNameLabel.setPreferredSize( new Dimension(100, 50));
         add(borrowerNameLabel);
+        add(new JLabel("Equipment Name: "));
+        equipmentNameLabel.setPreferredSize(new Dimension(100, 50));
         add(equipmentNameLabel);
-        add(checkoutDateLabel);
+        add(new JLabel("Checked Out Date: "));
+        checkedOutDateLabel.setPreferredSize(new Dimension(100, 50));
+        add(checkedOutDateLabel);
+        add(new JLabel("Expected Return Date: "));
+        expectedReturnDateLabel.setPreferredSize(new Dimension(100, 50));
+        add(expectedReturnDateLabel);
+        add(new JLabel("Date Returned: "));
+        returnDateLabel.setPreferredSize(new Dimension(100, 50));
         add(returnDateLabel);
-        setMaximumSize(new Dimension(400, 50));
-        borrowerNameLabel.setText(t.getCustomer().getUser().getUsername());
-        equipmentNameLabel.setText(t.getEquipment().getName());
-        checkoutDateLabel.setText(t.getCheckoutDate().format(DateTimeFormatter.ISO_DATE));
-        returnDateLabel.setText(t.getReturnDate() != null ? t.getReturnDate().format(DateTimeFormatter.ISO_DATE) : t.getExpectedReturnDate().format(DateTimeFormatter.ISO_DATE));
     }
-
 
 }

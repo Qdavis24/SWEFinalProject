@@ -88,7 +88,7 @@ public class TransactionModel {
                 var equipment = new Equipment(rs.getInt("equipmentId"), rs.getString("equipmentName"), rs.getInt(
                         "equipmentCount"));
 
-                var user = new User(rs.getInt("userId"), rs.getString("username"), null,
+                var user = new User(rs.getInt("userId"), rs.getString("username"), "hackyfix",
                         User.Role.valueOf(rs.getString("role")));
                 var customer = new Customer(rs.getInt("customerId"), user);
 

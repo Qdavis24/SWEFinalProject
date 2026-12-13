@@ -20,7 +20,7 @@ public class Main {
         var controller = new MainViewController(view);
         var jFrame = new JFrame();
         jFrame.add(view, BorderLayout.CENTER);
-        jFrame.setSize(600, 500);
+        jFrame.setSize(900, 500);
         jFrame.setVisible(true);
     }
 }

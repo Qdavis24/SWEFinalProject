@@ -28,6 +28,7 @@ public class AdminView extends BaseView {
     public void initUi() {
         super.initUi();
         add(adminNavBar, BorderLayout.NORTH);
+        switchPanel(equipmentScreen);
     }
 
     public void addViewEquipmentButtonActionListener(ActionListener l) {
