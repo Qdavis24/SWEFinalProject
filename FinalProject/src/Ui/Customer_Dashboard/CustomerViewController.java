@@ -19,7 +19,6 @@ public class CustomerViewController {
     // Nav listeners ----------------------------------------------------------------------------------------------
     // these focus solely on changing out the placeholder panel with the correct panel based on button click in nav
     public class CheckoutScreenButtonActionListener implements ActionListener {
-
         @Override
         public void actionPerformed(ActionEvent e) {
             customerView.checkoutEquipmentScreen.provideEquipmentCollection(EquipmentModel.getAllAvailableEquipment());
@@ -27,7 +26,6 @@ public class CustomerViewController {
         }
     }
     public class ReturnScreenButtonActionListener implements ActionListener {
-
         @Override
         public void actionPerformed(ActionEvent e) {
             customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
@@ -59,8 +57,9 @@ public class CustomerViewController {
                 TransactionModel.addTransaction(newTransaction);
 
                 customerView.checkoutEquipmentScreen.provideEquipmentCollection(equipmentModel.getAllAvailableEquipment());
+                customerView.showMsg("Succesfully checked out "+equipment.getName(), true);
             } catch (IllegalArgumentException ex){
-                System.out.println("Equipment is already at zero");
+                customerView.showMsg(ex.getMessage(), false);
             }
         }
     }
@@ -82,8 +81,9 @@ public class CustomerViewController {
                 EquipmentModel.updateEquipment(equipment);
 
                 customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
+                customerView.showMsg("Succesfully returned "+equipment.getName(), true);
             } catch (IllegalArgumentException ex){
-                System.out.println("Equipment is already at zero");
+                customerView.showMsg(ex.getMessage(), false);
             }
         }
     }

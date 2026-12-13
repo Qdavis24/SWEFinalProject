@@ -17,6 +17,7 @@ public class Auth {
     public static UserModel userModel = new UserModel();
 
     public static User createUser(String username, String password, User.Role role) {
+        User.validatePassword(password);
         var user = new User(username, encoder.encode(password), role);
         user.setId(UserModel.addUser(user));
         loggedInUser = user;
@@ -25,7 +26,7 @@ public class Auth {
 
     public static User loginUser(String username, String password) throws AuthenticationException {
         var user = userModel.getUserByUsername(username);
-        if (user != null && encoder.matches(password, user.getPassword())) {
+        if (user != null && encoder.matches(password, user.getHashedPassword())) {
             loggedInUser = user;
             return loggedInUser;
         } else {

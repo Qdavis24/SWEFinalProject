@@ -41,8 +41,9 @@ public class MainViewController {
                         showAdminDashboard();
                     }
                 }
+                view.showMsg("Succesfully logged in", true);
             } catch (AuthenticationException ex) {
-                view.showError(ex.getMessage());
+                view.showMsg(ex.getMessage(), false);
             }
         }
     }
@@ -57,8 +58,9 @@ public class MainViewController {
                 Customer newCustomer = new Customer(newUser);
                 newCustomer.setId(CustomerModel.addCustomer(newCustomer));
                 showCustomerDashboard(newCustomer);
+                view.showMsg("succesfully created account", true);
             } catch (IllegalArgumentException ex) {
-                view.showError(ex.getMessage());
+                view.showMsg(ex.getMessage(), false);
             }
         }
     }
@@ -76,8 +78,8 @@ public class MainViewController {
 
     public MainViewController(MainView view) {
         this.view = view;
-        view.initUi();
 
+        Auth.createUser("admin", "admin", User.Role.ADMIN);
         view.addLoginButtonActionListener(new LoginButtonActionListener());
         view.addCreateAccountButtonActionListener(new CreateAccountButtonActionListener());
         view.addLogoutButtonActionListener(new LogoutButtonActionListener());

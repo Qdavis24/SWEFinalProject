@@ -1,7 +1,5 @@
-package Ui.Admin_Dashboard.Screens;
+package Ui.Admin_Dashboard.EquipmentScreenComponents;
 
-import Ui.Admin_Dashboard.Screens.EquipmentScreenComponents.EquipmentForm;
-import Ui.Admin_Dashboard.Screens.EquipmentScreenComponents.EquipmentList;
 import Equipment.Equipment;
 
 import javax.swing.*;

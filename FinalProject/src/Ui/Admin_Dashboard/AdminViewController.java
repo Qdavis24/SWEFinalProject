@@ -1,9 +1,9 @@
 package Ui.Admin_Dashboard;
 
-import Ui.Admin_Dashboard.Screens.EquipmentScreenComponents.EquipmentListItem;
+import Ui.Admin_Dashboard.EquipmentScreenComponents.EquipmentListItem;
 import Equipment.Equipment;
 import Equipment.EquipmentModel;
-import Ui.Admin_Dashboard.Screens.EquipmentScreenComponents.EquipmentForm;
+import Ui.Admin_Dashboard.EquipmentScreenComponents.EquipmentForm;
 import Transaction.TransactionModel;
 import User.UserModel;
 

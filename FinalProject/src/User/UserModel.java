@@ -39,7 +39,7 @@ public class UserModel {
         try {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, u.getUsername());
-            statement.setString(2, u.getPassword());
+            statement.setString(2, u.getHashedPassword());
             statement.setString(3, u.getRole().name());
             statement.executeUpdate();
             ResultSet keys = statement.getGeneratedKeys();

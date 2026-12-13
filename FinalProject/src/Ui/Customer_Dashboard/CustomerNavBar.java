@@ -3,13 +3,13 @@ package Ui.Customer_Dashboard;
 import javax.swing.*;
 import java.awt.event.ActionListener;
 
-public class NavBar extends JPanel {
+public class CustomerNavBar extends JPanel {
     private JButton checkoutScreenButton;
     private JButton returnEquipmentScreenButton;
 
     private JButton viewTransactionScreenButton;
 
-    public NavBar(){
+    public CustomerNavBar(){
         checkoutScreenButton = new JButton("Checkout");
         returnEquipmentScreenButton = new JButton("Return");
         viewTransactionScreenButton = new JButton("Transaction History");

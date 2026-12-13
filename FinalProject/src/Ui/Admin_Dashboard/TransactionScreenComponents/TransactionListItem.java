@@ -1,4 +1,4 @@
-package Ui.Admin_Dashboard.Screens.TransactionScreenComponents;
+package Ui.Admin_Dashboard.TransactionScreenComponents;
 
 import Transaction.Transaction;
 

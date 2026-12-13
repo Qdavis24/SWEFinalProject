@@ -3,11 +3,11 @@ package Ui.Admin_Dashboard;
 import javax.swing.*;
 import java.awt.event.ActionListener;
 
-public class Nav extends JPanel {
+public class AdminNavBar extends JPanel {
     private JButton viewTransactionsButton;
     private JButton viewEquipmentButton;
 
-    public Nav() {
+    public AdminNavBar() {
         viewEquipmentButton = new JButton("View Equipment");
         viewTransactionsButton = new JButton("View Transactions");
         initUi();

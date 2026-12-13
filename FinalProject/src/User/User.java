@@ -5,22 +5,28 @@ public class User {
         ADMIN,
         REGULAR
     }
+
+    public static void validatePassword(String password){
+        if (password == null || password.equals("")){
+            throw new IllegalArgumentException("Password must not be empty");
+        }
+    }
     private int id;
     private String username;
-    private String password;
+    private String hashedPassword;
     private Role role;
 
-    public User(String username, String password, Role role){
+    public User(String username, String hashedPassword, Role role){
+        setUsername(username);
+        setHashedPassword(hashedPassword);
         this.role = role;
-        this.username = username;
-        this.password = password;
     }
 
-    public User(int id, String username, String password, Role role){
-        this.id = id;
+    public User(int id, String username, String hashedPassword, Role role){
+        setId(id);
+        setUsername(username);
+        setHashedPassword(hashedPassword);
         this.role = role;
-        this.password = password;
-        this.username = username;
     }
 
     public void setId(int id) {
@@ -37,15 +43,13 @@ public class User {
         this.username = username;
     }
 
-    public void setPassword(String password) {
-        if (password == null || password.equals("")){
-            throw new IllegalArgumentException("Password must not be empty");
-        }
-        this.password = password;
+    public void setHashedPassword(String hashedPassword) {
+        validatePassword(hashedPassword);
+        this.hashedPassword = hashedPassword;
     }
 
-    public String getPassword() {
-        return password;
+    public String getHashedPassword() {
+        return hashedPassword;
     }
 
     public String getUsername() {
