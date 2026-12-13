@@ -24,10 +24,10 @@ public class EquipmentModel {
 
     private static void createTableIfNotExists() {
         String cmd = "CREATE TABLE IF NOT EXISTS Equipment (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                "name VARCHAR(30) UNIQUE NOT NULL," +
-                "quantityAvailable INT NOT NULL" +
-                ")";
+                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                     "name TEXT UNIQUE NOT NULL," +
+                     "quantityAvailable INT NOT NULL" +
+                     ")";
         Statement statement;
         try {
             statement = connection.createStatement();
@@ -48,7 +48,7 @@ public class EquipmentModel {
             statement.executeUpdate();
             allEquipment = getAllEquipment();
         } catch (SQLException ex) {
-            throw new RuntimeException("Equipment Name must be unique");
+            throw new RuntimeException("Equipment name: " + e.getName() + " is already taken.");
         }
     }
 

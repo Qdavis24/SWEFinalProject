@@ -3,6 +3,7 @@ package Ui.Customer_Dashboard.CheckoutEquipmentScreen;
 import Equipment.Equipment;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class CheckoutEquipmentListItem extends JPanel {
@@ -14,13 +15,16 @@ public class CheckoutEquipmentListItem extends JPanel {
     public CheckoutEquipmentListItem(Equipment e){
         this.e = e;
         nameLabel = new JLabel("Name: " + e.getName());
-        quantityLabel = new JLabel("Count: " + Integer.toString(e.getQuantityAvailable()));
+        quantityLabel = new JLabel("Count: " + e.getQuantityAvailable());
         checkoutButton = new JButton("Checkout");
 
         initUi();
     }
 
     public void initUi(){
+        nameLabel.setPreferredSize(new Dimension(100, 50));
+        quantityLabel.setPreferredSize(new Dimension(50, 50));
+
         add(nameLabel);
         add(quantityLabel);
         add(checkoutButton);

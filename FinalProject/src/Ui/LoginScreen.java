@@ -10,7 +10,10 @@ public class LoginScreen extends JPanel{
     private JButton loginButton;
     private JButton createAccountButton;
 
+    private JPanel formContainer;
+
     public LoginScreen() {
+        formContainer = new JPanel();
         usernameField = new JTextField();
         passwordField = new JPasswordField();
         loginButton = new JButton("Log In");
@@ -20,17 +23,20 @@ public class LoginScreen extends JPanel{
     }
 
     public void initUi() {
-        setLayout(new GridLayout(0, 1, 5, 5));
+        setLayout(new GridBagLayout());
+        formContainer.setLayout(new GridLayout(0, 1, 5, 5));
 
-        passwordField.setMaximumSize(new Dimension(300, 30));
-        usernameField.setMaximumSize(new Dimension(300, 30));
+        passwordField.setMaximumSize(new Dimension(200, 20));
+        usernameField.setMaximumSize(new Dimension(200, 20));
 
-        add(new JLabel("Username:"));
-        add(usernameField);
-        add(new JLabel("Password:"));
-        add(passwordField);
-        add(loginButton);
-        add(createAccountButton);
+        formContainer.add(new JLabel("Username:"));
+        formContainer.add(usernameField);
+        formContainer.add(new JLabel("Password:"));
+        formContainer.add(passwordField);
+        formContainer.add(loginButton);
+        formContainer.add(createAccountButton);
+
+        add(formContainer);
     }
 
 

@@ -1,4 +1,4 @@
-package Ui.Admin_Dashboard.EquipmentScreenComponents;
+package Ui.Admin_Dashboard.ManageEquipmentScreen;
 
 import Equipment.Equipment;
 
@@ -26,9 +26,9 @@ public class EquipmentListItem extends JPanel {
         equipmentNameTextField = new JLabel();
         equipmentCountTextField = new JLabel();
         deleteButton = new JButton("Delete");
-        deleteButton.setActionCommand(Integer.toString(e.getId()));
         editButton = new JButton("Edit");
-        editButton.setActionCommand(Integer.toString(e.getId()));
+
+        initUi();
     }
 
     public void initUi() {

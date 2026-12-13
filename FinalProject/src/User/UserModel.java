@@ -21,11 +21,11 @@ public class UserModel {
 
     private static void createTableIfNotExists() {
         String cmd = "CREATE TABLE IF NOT EXISTS User (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "username TEXT NOT NULL, " +
-                "password TEXT NOT NULL," +
-                "role TEXT NOT NULL" +
-                ")";
+                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                     "username TEXT UNIQUE NOT NULL, " +
+                     "password TEXT NOT NULL," +
+                     "role TEXT NOT NULL" +
+                     ")";
         try {
             Statement statement = connection.createStatement();
             statement.execute(cmd);
@@ -45,7 +45,7 @@ public class UserModel {
             ResultSet keys = statement.getGeneratedKeys();
             if (keys.next()) return keys.getInt(1);
         } catch (SQLException ex) {
-            throw new RuntimeException("Failed to add user " + u.getUsername() + ".", ex);
+            throw new RuntimeException("Username: " + u.getUsername() + " is already taken.", ex);
         }
         return -1;
     }

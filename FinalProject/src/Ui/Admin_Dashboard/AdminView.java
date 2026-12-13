@@ -1,7 +1,7 @@
 package Ui.Admin_Dashboard;
 
-import Ui.Admin_Dashboard.EquipmentScreenComponents.EquipmentScreen;
-import Ui.Admin_Dashboard.TransactionScreenComponents.TransactionScreen;
+import Ui.Admin_Dashboard.ManageEquipmentScreen.EquipmentScreen;
+import Ui.Admin_Dashboard.TransactionScreen.TransactionScreen;
 import Ui.Shared.BaseView;
 
 import java.awt.*;

@@ -13,6 +13,7 @@ import javax.security.sasl.AuthenticationException;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 
 public class MainViewController {
 
@@ -61,6 +62,8 @@ public class MainViewController {
                 view.showMsg("succesfully created account", true);
             } catch (IllegalArgumentException ex) {
                 view.showMsg(ex.getMessage(), false);
+            } catch(RuntimeException ex){
+                view.showMsg(ex.getMessage(), false);
             }
         }
     }
@@ -79,7 +82,7 @@ public class MainViewController {
     public MainViewController(MainView view) {
         this.view = view;
 
-        Auth.createUser("admin", "admin", User.Role.ADMIN);
+        //Auth.createUser("admin", "admin", User.Role.ADMIN);
         view.addLoginButtonActionListener(new LoginButtonActionListener());
         view.addCreateAccountButtonActionListener(new CreateAccountButtonActionListener());
         view.addLogoutButtonActionListener(new LogoutButtonActionListener());
