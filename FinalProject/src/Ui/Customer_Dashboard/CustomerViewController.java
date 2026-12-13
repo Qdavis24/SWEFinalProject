@@ -18,14 +18,14 @@ public class CustomerViewController {
 
     // Nav listeners ----------------------------------------------------------------------------------------------
     // these focus solely on changing out the placeholder panel with the correct panel based on button click in nav
-    public class CheckoutScreenButtonActionListener implements ActionListener {
+    private class CheckoutScreenButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             customerView.checkoutEquipmentScreen.provideEquipmentCollection(EquipmentModel.getAllAvailableEquipment());
             customerView.switchPanel(customerView.checkoutEquipmentScreen);
         }
     }
-    public class ReturnScreenButtonActionListener implements ActionListener {
+    private class ReturnScreenButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             customerView.returnEquipmentScreen.provideTransactionCollection(TransactionModel.getUnresolvedTransactionsByCustomer(signedInCustomer));
@@ -43,7 +43,7 @@ public class CustomerViewController {
 
     // Checkout Screen Action Listeners ------------------------------------------------------------------------------
     // these focus on functionality the checkout screen should be able to perform
-    public class CheckoutButtonActionListener implements ActionListener {
+    private class CheckoutButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             JButton checkoutButton = (JButton) e.getSource();
@@ -66,7 +66,7 @@ public class CustomerViewController {
 
     // Return Screen Action Listeners ------------------------------------------------------------------------------
     // these focus on functionality the return screen should be able to perform
-    public class ReturnButtonActionListener implements ActionListener {
+    private class ReturnButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             JButton returnButton = (JButton) e.getSource();

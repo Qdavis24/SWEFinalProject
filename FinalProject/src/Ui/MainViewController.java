@@ -17,7 +17,7 @@ import java.sql.SQLException;
 
 public class MainViewController {
 
-    class LogoutButtonActionListener implements ActionListener {
+    private class LogoutButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             Auth.logout();
@@ -26,7 +26,7 @@ public class MainViewController {
             view.switchPanel(view.loginScreen);
         }
     }
-    class LoginButtonActionListener implements ActionListener {
+    private class LoginButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             String username = view.loginScreen.getUsername();
@@ -49,7 +49,7 @@ public class MainViewController {
         }
     }
 
-    class CreateAccountButtonActionListener implements ActionListener {
+    private class CreateAccountButtonActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             String username = view.loginScreen.getUsername();
@@ -65,13 +65,6 @@ public class MainViewController {
             } catch(RuntimeException ex){
                 view.showMsg(ex.getMessage(), false);
             }
-        }
-    }
-
-    class LogoutActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            view.switchPanel(view.loginScreen);
         }
     }
 

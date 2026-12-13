@@ -8,8 +8,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import javax.security.sasl.AuthenticationException;
 
 public class Auth {
-
-    private static final Log log = LogFactory.getLog(Auth.class);
     private static User loggedInUser;
 
     private static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();

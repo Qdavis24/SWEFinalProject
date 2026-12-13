@@ -30,6 +30,13 @@
   - return (return equipment)
   - view transaction (see your own transaction history)
 
+
+### UML
+- the UML focuses on only the most important parts of the architecture to avoid bloat and increasing the
+- difficulty to read the UML
+- Properties and Methods have been compressed to only essential ones to know how a component works
+[UML.pdf](../UML.pdf)
+![img_1.png](src/ReadMeResources/img_1.png)
 ### User Stories (student referes to user of the app (student, or faculty))
 - As an administrator I want to add new equipment with a name and quantity so students and faculty can borrow it.
 - As an administrator I want to be able to update equipment as details change so I can provide customers with an accurate log
@@ -59,3 +66,4 @@
 - Grid Layout: https://docs.oracle.com/javase/tutorial/uiswing/layout/grid.html, https://stackoverflow.com/questions/6072956/how-to-correct-center-gridlayout-using-standard-java-layout-managers/6076340#6076340
 - Box Layout: https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html
 - How to get source of action listener event: https://stackoverflow.com/questions/28096722/getting-source-of-an-event-in-java
+- Logging (didn't get to this): https://stackoverflow.com/questions/15758685/how-to-write-logs-in-text-file-when-using-java-util-logging-logger, https://commons.apache.org/proper/commons-logging/apidocs/org/apache/commons/logging/LogFactory.html
