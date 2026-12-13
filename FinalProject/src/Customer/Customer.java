@@ -15,7 +15,7 @@ public class Customer {
     }
 
     public Customer(int id, User user) {
-        this.id = id;
+        setId(id);
         this.user = user;
     }
 
