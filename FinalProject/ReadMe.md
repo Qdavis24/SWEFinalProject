@@ -1,4 +1,6 @@
 ### Quick Start:
+- extract final project zip
+- open final_project/final_project in intellij (VERY IMPORTANT FOR PRESEEDED DATABASE)
 - open project structure
 - go to modules
 - add the below three modules
@@ -37,6 +39,8 @@
 - Properties and Methods have been compressed to only essential ones to know how a component works
 [UML.pdf](../UML.pdf)
 ![img_1.png](src/ReadMeResources/img_1.png)
+
+
 ### User Stories (student referes to user of the app (student, or faculty))
 - As an administrator I want to add new equipment with a name and quantity so students and faculty can borrow it.
 - As an administrator I want to be able to update equipment as details change so I can provide customers with an accurate log
