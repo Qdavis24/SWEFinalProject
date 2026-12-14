@@ -1,11 +1,24 @@
 ### Quick Start:
-- extract final project zip
-- open final_project/final_project in intellij (VERY IMPORTANT FOR PRESEEDED DATABASE)
-- open project structure
-- go to modules
-- add the below three modules
-![img.png](src/ReadMeResources/img.png)
-- run Main.java
+- FROM CLONE:
+  - run git clone <url> from the directory you want to clone the project into
+  - open FinalProject in intellij
+  - open project structure
+  - go to modules
+  - add the below three modules
+
+  ![img.png](src/ReadMeResources/img.png)
+  - go to testing package
+  - add junit to class path by hovering over the import (intellij should give you a prompt to add it)
+  - run Main.java
+
+
+
+- FROM ZIP
+  - extract the zip in a directory of your choice
+  - open FinalProject in intellij
+  - run Main.java
+  - instructions for use below (these instructions rely on a database that is included only in the zip not repo)
+  - if you encounter errors due to missing modules follow the clone instructions to add the dependencies
 
 #### login as admin (preseeded)
 - username: admin
